@@ -25,19 +25,20 @@ public class Main {
                 break; // exit instead of crash
             }
             String choice = input.nextLine().trim();
+            SpendingReport report = new SpendingReport(store.getPurchases());
 
             switch (choice) {
                 case "1":
                     addPurchase(store);
                     break;
                 case "2":
-                    System.out.println("Reports are coming soon.");
+                    report.printTotals("Spending by store", report.totalsByStore());
                     break;
                 case "3":
-                    System.out.println("Reports are coming soon.");
+                    report.printTotals("Spending by category", report.totalsByCategory());
                     break;
                 case "4":
-                    System.out.println("Reports are coming soon.");
+                    report.printTotals("Spending by month", report.totalsByMonth());
                     break;
                 case "5":
                     System.out.println("Budget is coming soon.");
