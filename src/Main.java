@@ -22,7 +22,8 @@ public class Main {
             System.out.println("3. View spending by category");
             System.out.println("4. View spending by month");
             System.out.println("5. Set monthly budget");
-            System.out.println("6. Quit");
+            System.out.println("6. View category chart");
+            System.out.println("7. Quit");
             System.out.print("> ");
 
             if (!input.hasNextLine()) {
@@ -52,10 +53,13 @@ public class Main {
                     System.out.println("Budget saved.");
                     break;
                 case "6":
+                    report.printCategoryChart();
+                    break;
+                case "7":
                     running = false;
                     break;
                 default:
-                    System.out.println("Please enter a number from 1 to 6.");
+                    System.out.println("Please enter a number from 1 to 7.");
             }
         }
         System.out.println("Bye!");
