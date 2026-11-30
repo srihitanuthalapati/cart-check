@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.time.YearMonth;
 import java.util.Scanner;
+
 
 public class Main {
     private static Scanner input = new Scanner(System.in);
@@ -8,6 +10,8 @@ public class Main {
     public static void main(String[] args) {
         PurchaseStore store = new PurchaseStore("data/purchases.csv");
         store.load();
+        Budget budget = new Budget("data/budget.txt");
+        budget.load();
 
         boolean running = true;
         while (running) {
@@ -39,9 +43,13 @@ public class Main {
                     break;
                 case "4":
                     report.printTotals("Spending by month", report.totalsByMonth());
+                    System.out.println();
+                    System.out.println("This month: " + budget.check(report.totalForMonth(YearMonth.now())));
                     break;
                 case "5":
-                    System.out.println("Budget is coming soon.");
+                    double limit = askPrice("Monthly budget: $");
+                    budget.setLimit(limit);
+                    System.out.println("Budget saved.");
                     break;
                 case "6":
                     running = false;
